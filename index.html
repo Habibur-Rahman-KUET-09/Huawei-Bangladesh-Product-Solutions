@@ -13,7 +13,7 @@
 <title>Huawei Enterprise PM Prep</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool, serious enough for a work interview
    IDEA an annual-report style field guide: the portfolio drawn as one stack, then cards to drill
@@ -25,7 +25,26 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","Noto Sans Bengali",system-ui,sans-serif;margin:0;overflow-x:clip}
+:root{--p1:light-dark(#161616,#3d3430);--p2:light-dark(#22694f,#2c7a5d);--p3:light-dark(#e8380f,#d9461f)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.pillar{border-radius:12px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
+.pillar header{padding:14px 16px;color:#fff;background:var(--pc)}
+.pillar header b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:27px;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.pillar header span{font-size:15px;opacity:.92}
+.pillar .sum{margin:0;padding:12px 16px 2px;font-size:15px}
+.areas{display:flex;flex-direction:column;gap:6px;padding:10px 12px 14px}
+.area{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;cursor:pointer;display:grid;gap:1px;min-height:44px}
+.area:hover{border-color:var(--pc)}
+.area b{font-weight:700;font-size:16px}
+.area small{color:var(--mute);font-size:13px}
+.area[aria-pressed=true]{background:var(--pc);border-color:var(--pc);color:#fff}
+.area[aria-pressed=true] small{color:#fff;opacity:.9}
+.detail2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:26px;margin-top:16px;border:1px solid var(--line);border-top:6px solid var(--pc);border-radius:12px;padding:18px}
+.say{border-left:4px solid var(--acc);padding:10px 14px;background:var(--soft);border-radius:0 8px 8px 0}
+.bn{font-size:17px;line-height:1.65}
+.sell{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.who{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);margin-bottom:6px}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3,.num{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
@@ -45,18 +64,7 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(
 .search{margin-top:12px;display:flex;gap:8px}
 .search input{flex:1;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .view[hidden]{display:none}
-.mapgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
-.stack{display:flex;flex-direction:column;gap:6px}
-.layer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:0;border-left:8px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer}
-.layer:hover{border-left-color:var(--ink)}
-.layer[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-left-color:var(--ink)}
-.layer b{font-family:"Sofia Sans Condensed",sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em}
-.layer .tag{font-size:13px;opacity:.85;align-self:center;white-space:nowrap}
-.layer .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}
 .chip{font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;opacity:.9}
-.stackfoot{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:4px}
-.panel{border:1px solid var(--line);border-radius:12px;padding:18px;position:sticky;top:12px}
-.panel h3{margin-bottom:4px}
 .prod{border-top:1px solid var(--line);padding:10px 0}
 .prod b{display:block}
 .prod span{color:var(--mute);font-size:15px}
@@ -105,7 +113,7 @@ td b{display:block}
 .note{font-size:13px;color:var(--mute)}
 .hit{background:color-mix(in srgb,var(--acc) 25%,transparent);border-radius:3px}
 footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:860px){.mapgrid,.mock{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:860px){.mapgrid,.mock,.pillars,.detail2{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
 @media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.stat .num{font-size:32px}table{font-size:14px}.stack2 thead{display:none}.stack2 tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack2 td{border:0;padding:4px 0}.stack2 td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}.timer{font-size:56px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -125,7 +133,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
     </div>
   </div>
   <nav id="nav">
-    <a href="#map">Portfolio</a><a href="#rivals">Competitors</a><a href="#industries">Industries &amp; BD</a><a href="#pm">PM playbook</a><a href="#questions">Questions</a><a href="#quiz">Quiz</a><a href="#mock">Mock</a><a href="#plan">2-day plan</a>
+    <a href="#map">3 directions</a><a href="#rivals">Competitors</a><a href="#industries">Industries &amp; BD</a><a href="#pm">PM playbook</a><a href="#questions">Questions</a><a href="#quiz">Quiz</a><a href="#mock">Mock</a><a href="#plan">2-day plan</a>
   </nav>
   <div class="search"><input id="q" type="search" placeholder="Search everything: e.g. Dorado, VMware, PAC, Cisco" aria-label="Search"></div>
 </div></div>
@@ -133,19 +141,22 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 <main class="band" style="padding-top:0"><div class="wrap">
 
 <section class="view" id="v-map">
-  <div class="mapgrid">
-    <div>
-      <div class="stack" id="stack"></div>
-      <div class="stackfoot"><span>Top: intelligence and services</span><span>Bottom: power and facility</span></div>
-    </div>
-    <aside class="panel" id="detail" aria-live="polite"></aside>
-  </div>
-  <div class="cards" style="margin-top:28px" id="facts"></div>
+  <h2>Huawei Enterprise in three directions</h2>
+  <p class="lede bn">Huawei Bangladesh Enterprise-এর সব পণ্য তিনটা বড় ভাগে বোঝা যায়। যেকোনো বাক্সে চাপুন: সহজ বাংলায় ব্যাখ্যা, ইন্টারভিউয়ে কী বলবেন, পণ্যের নাম, প্রতিদ্বন্দ্বী আর কে বিক্রি করে।</p>
+  <div class="pillars" id="pillars"></div>
+  <div class="detail2" id="detail" aria-live="polite"></div>
+  <h2 style="margin-top:30px">Who sells it: Huawei, partners, distributors</h2>
+  <p class="lede bn">সব পণ্য Huawei Bangladesh-এর নিজের টিম সরাসরি বিক্রি করে না। বড় প্রজেক্টে Huawei নিজে থাকে, বাকিটা স্থানীয় partner আর distributor-এর মাধ্যমে। PM হিসেবে আপনার কাজের বড় অংশ এই partner-দের সাথে মিলে ডেলিভারি করা।</p>
+  <div class="sell" id="sell"></div>
+  <div class="card" style="margin-top:16px" id="oneminute"></div>
+  <h2 style="margin-top:30px">Numbers to remember</h2>
+  <div class="cards" id="facts"></div>
 </section>
 
 <section class="view" id="v-rivals" hidden>
   <h2>Who Huawei meets in each deal</h2>
   <p class="lede">For each domain: the rivals and their flagship, how Huawei usually wins, and the objection you should be ready for.</p>
+  <div class="filters" id="rf"></div>
   <div class="scroll"><table class="stack2" id="rivalTable"><thead><tr><th>Domain</th><th>Huawei</th><th>Main rivals (flagship)</th><th>How Huawei wins</th><th>Objection to handle</th></tr></thead><tbody></tbody></table></div>
   <h2 style="margin-top:28px">Market moves to mention</h2>
   <div class="cards" id="moves"></div>
@@ -178,7 +189,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 <section class="view" id="v-quiz" hidden>
   <div class="quizbox">
     <h2>Quick quiz</h2>
-    <p class="lede">Twenty facts that show you did your homework. Each answer explains itself.</p>
+    <p class="lede">Facts that show you did your homework. Each answer explains itself.</p>
     <div class="bar"><i id="qbar" style="width:0%"></i></div>
     <div id="quiz"></div>
   </div>
@@ -216,43 +227,101 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 
 <script>
 {
-const LAYERS=[
-{id:"ai",name:"AI & Cloud",tag:"Huawei Cloud",chips:["Huawei Cloud","Cloud Stack","Pangu","ModelArts","Agentic MaaS"],
- what:"Public cloud plus an on-premise version for government and banks that must keep data in the country.",
- items:[["Huawei Cloud","Public cloud with IaaS, PaaS, databases (GaussDB) and AI services; external cloud revenue was CNY 32.2B in 2025, down 3.5%."],["Huawei Cloud Stack","The same cloud services deployed in the customer's own data center: the usual pitch for government and regulated finance."],["Pangu models and ModelArts","Industry foundation models (mining, weather, finance, government) and the platform to train and deploy models."],["Agentic MaaS","Model-as-a-Service platform for enterprise AI agents, highlighted at HUAWEI CONNECT 2026."]],
- rivals:"AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Oracle; on-premise: Azure Local, AWS Outposts, VMware Cloud Foundation, Nutanix.",
- pm:"Migration waves, landing-zone setup, data-residency sign-off, training and handover to operations."},
-{id:"compute",name:"Computing",tag:"Kunpeng · Ascend",chips:["TaiShan (Kunpeng)","Atlas (Ascend)","SuperPoD","openEuler","CANN"],
- what:"Huawei's own CPUs (Kunpeng) and AI processors (Ascend) in servers, clusters and SuperPoDs, joined by its UnifiedBus interconnect.",
- items:[["TaiShan servers and TaiShan 950 SuperPoD","Kunpeng (ARM) general-purpose servers; the 950 SuperPoD targets databases and app servers."],["Atlas servers and cards","Ascend NPUs for AI training and inference: Atlas 800 servers, Atlas 300 cards; Atlas 850/860 are air-cooled SuperPoDs aimed at enterprises."],["Atlas 950 / 960 SuperPoD","Announced at HUAWEI CONNECT 2025: 8,192 and 15,488 Ascend NPUs; Huawei said 300+ Atlas 900 A3 SuperPoDs shipped in 2025 to 20+ customers."],["Software stack","openEuler OS, CANN (the Ascend answer to CUDA), MindSpore framework, openGauss database."]],
- rivals:"NVIDIA (DGX, GB200/GB300 NVL72), AMD Instinct, Dell, HPE, Lenovo, Supermicro, Inspur; x86 servers from Intel and AMD ecosystems.",
- pm:"Power and cooling readiness (liquid cooling), rack and floor loading, software ecosystem porting, performance acceptance tests. Check availability and export-control status for each country before promising."},
-{id:"storage",name:"Data Storage",tag:"OceanStor",chips:["OceanStor Dorado","OceanStor Pacific","OceanStor A series","OceanProtect","DCS"],
- what:"Flash storage for core systems, scale-out storage for big data and AI, backup with ransomware protection, and a virtualization stack.",
- items:[["OceanStor Dorado","All-flash for databases and core banking; HyperMetro gives active-active across two sites (RPO 0)."],["OceanStor Pacific","Scale-out file and object storage for HPC, video, big data and AI data lakes."],["OceanStor A series and M900","AI storage for training data and, announced at HUAWEI CONNECT 2026, the M900 context-memory storage for KV cache in AI inference."],["OceanProtect","Backup appliances with fast restore and anti-ransomware detection."],["DCS (Datacenter Virtualization Solution)","Server virtualization plus storage and management: the VMware alternative. Dhaka Stock Exchange runs DCS with OceanStor Dorado 5000 (Huawei case study)."]],
- rivals:"Dell (PowerStore, PowerMax, PowerScale), NetApp (AFF, ONTAP), Pure Storage (FlashArray, FlashBlade), HPE Alletra, IBM FlashSystem, Hitachi Vantara VSP One; backup: Dell PowerProtect, Veeam, Commvault, Rubrik, Cohesity; virtualization: VMware by Broadcom, Nutanix.",
- pm:"Data migration plan with rollback, downtime windows agreed with the business, DR drill as acceptance, V2V migration of VMs."},
-{id:"network",name:"Data Communication",tag:"Xinghe network",chips:["CloudEngine switches","AirEngine Wi-Fi 7","NetEngine routers","HiSecEngine","iMaster NCE"],
- what:"The Xinghe Intelligent Network family: campus, data center network, WAN and security, managed by iMaster NCE.",
- items:[["Campus (Xinghe Intelligent Campus)","CloudEngine S campus switches and AirEngine Wi-Fi 7 access points. Huawei says Gartner named it a Leader in Enterprise Wired and Wireless LAN in 2025, the third year running."],["Data center network","CloudEngine data center switches up to 128×800GE for AI clusters; the AI DCN solution adds network-scale load balancing (Huawei claims over 10% better compute efficiency)."],["WAN and SD-WAN","NetEngine 8000 routers for backbones, NetEngine AR routers for branches with SD-WAN."],["Security","HiSecEngine firewalls, HiSec Insight analytics and Xinghe AI network security."],["iMaster NCE","One controller for design, deployment, assurance and AI operations (Huawei calls it autonomous driving network)."]],
- rivals:"Cisco (Catalyst 9000, Nexus, Meraki), HPE (Aruba plus Juniper Mist since July 2025), Arista, Fortinet, H3C, Ruijie, Extreme.",
- pm:"Site survey and Wi-Fi heat maps, floor-by-floor cutover at night, configuration templates, acceptance by test cases."},
-{id:"optical",name:"Optical",tag:"OptiX",chips:["OptiXtrans OTN","FTTO / PON","OptiXsense"],
- what:"Fiber networks for enterprises: backbone transport between data centers and sites, all-optical campuses and fiber sensing.",
- items:[["OptiXtrans (enterprise OTN)","High-capacity transport for power grids, railways, banks' data center interconnect and government backbones."],["FTTO all-optical campus","Fiber to the office or room using PON, replacing copper in hotels, hospitals, campuses; Huawei pitches 50G PON."],["OptiXsense","Turns fiber into sensors for perimeter intrusion, pipelines and power lines."]],
- rivals:"Nokia (with Infinera since 2025), Ciena, ZTE, Cisco (Acacia), FiberHome.",
- pm:"Right-of-way and civil works, fiber splicing quality, OTDR test records, outage coordination with the utility."},
-{id:"power",name:"Digital Power",tag:"FusionSolar · DC facility",chips:["FusionSolar","FusionModule","UPS","SmartLi","Cooling"],
- what:"Huawei Digital Power: solar and storage, and the power and cooling that keep data centers running. Revenue CNY 77.3B in 2025, up 12.7%.",
- items:[["FusionSolar","Inverters, optimizers and batteries for rooftop C&I and utility solar; strong fit for Bangladesh factories cutting diesel and grid costs."],["FusionModule and prefab data centers","Modular data centers with power, cooling and monitoring in one unit; Meghna Bank in Dhaka deployed FusionModule2000 with partner Aamra Networks."],["UPS and SmartLi","Modular UPS with lithium batteries; smaller footprint than lead-acid."],["Cooling","Precision and liquid cooling for high-density AI racks."]],
- rivals:"Schneider Electric, Vertiv, Eaton, Delta; solar: Sungrow, SMA, SolarEdge, Sineng, GoodWe.",
- pm:"Civil and electrical readiness, generator and grid tie-in, fire suppression, Tier certification if needed, EHS on site."},
-{id:"collab",name:"Collaboration & SME",tag:"IdeaHub · eKit",chips:["IdeaHub","Video endpoints","HUAWEI eKit"],
- what:"Meeting-room boards and video, and HUAWEI eKit, the sub-brand that sells simpler products to SMEs through partners.",
- items:[["IdeaHub","Smart boards for meeting rooms, classrooms and government offices."],["HUAWEI eKit","Simplified switches, Wi-Fi, storage and cloud services for small and micro businesses, sold by distributors."]],
- rivals:"Cisco Webex devices, Microsoft Teams Rooms, Zoom Rooms, HP Poly, Yealink, MAXHUB; SME networking: TP-Link Omada, Ubiquiti, Ruijie Reyee.",
- pm:"Many small sites: standard kits, partner rollout teams, remote acceptance."}
+const PILLARS=[
+{id:"ict",name:"ICT Infrastructure",bn:"আইসিটি অবকাঠামো",pc:"var(--p1)",
+ sum:"ডিজিটাল কাজের 'রাস্তা আর গুদাম': নেটওয়ার্ক, ডেটা সেন্টার, স্টোরেজ, কম্পিউটিং আর ক্লাউড।",
+ areas:[
+ {id:"net",name:"Networking",sub:"Campus, Wi-Fi, WAN, optical",
+  bn:"অফিস বা ক্যাম্পাসের তার আর Wi-Fi, ব্যাংকের শাখাগুলো হেড অফিসের সাথে জোড়া, আর ফাইবার দিয়ে দূরের সাইট যুক্ত করা। সব একটা সফটওয়্যার (iMaster NCE) থেকে চালানো যায়।",
+  say:"Huawei's Xinghe Intelligent Network covers campus switches and Wi-Fi 7, branch and WAN routers with SD-WAN, and optical transport, all managed from iMaster NCE.",
+  items:[["CloudEngine S campus switches","Office and campus switching."],["AirEngine Wi-Fi 7","Access points; Huawei says Gartner named it a Leader in wired and wireless LAN in 2025."],["NetEngine routers and SD-WAN","Branch routers (AR) and backbone routers (NetEngine 8000)."],["OptiX optical","OTN transport between sites, FTTO all-fiber campus, OptiXsense fiber sensing."],["iMaster NCE","One controller to design, run and troubleshoot the network with AI."]],
+  rivals:"Cisco, HPE (Aruba + Juniper), Fortinet, Arista, Ruijie, H3C; optical: Nokia, ZTE, Ciena.",
+  sold:"Big bank, government and carrier projects: Huawei team with an integrator partner. Smaller sites: partners and distributors. Small businesses: HUAWEI eKit through distributors.",
+  pm:"Site survey and Wi-Fi heat map, night-time cutover floor by floor, configuration templates, acceptance test cases."},
+ {id:"dc",name:"Data Center",sub:"DC network, virtualization",
+  bn:"যে ঘরে সার্ভার থাকে, তার ভেতরের খুব দ্রুত নেটওয়ার্ক, আর সার্ভারগুলো ভাগ করে অনেক 'ভার্চুয়াল' কম্পিউটার বানানোর সফটওয়্যার। AI আসার পর এখানে অনেক বেশি গতি লাগে।",
+  say:"For data centers Huawei offers CloudEngine switches up to 800GE for AI clusters, and DCS, its virtualization platform that many customers now consider as a VMware alternative.",
+  items:[["CloudEngine DC switches","Up to 128×800GE for AI clusters; AI data center network with load balancing."],["DCS virtualization","Datacenter Virtualization Solution: the VMware alternative. Dhaka Stock Exchange uses DCS with OceanStor Dorado 5000 (Huawei case study)."],["Building and power","The room itself (modular data center, UPS, cooling) comes from Digital Power."]],
+  rivals:"Cisco Nexus, Arista, NVIDIA networking; virtualization: VMware by Broadcom, Nutanix, Microsoft.",
+  sold:"Mostly project sales: Huawei solution team plus a certified partner.",
+  pm:"Migration of virtual machines in waves with rollback, downtime windows agreed with the business, DR test as acceptance."},
+ {id:"sto",name:"Storage",sub:"OceanStor, backup",
+  bn:"ব্যাংক বা সরকারের সব ডেটা নিরাপদে রাখা, খুব দ্রুত পড়া-লেখা, দুই জায়গায় একসাথে কপি রাখা, আর হ্যাক বা নষ্ট হলে ব্যাকআপ থেকে ফেরত আনা।",
+  say:"OceanStor Dorado all-flash runs core systems like banking, with active-active across two sites; OceanStor Pacific handles big data and AI, and OceanProtect does backup with ransomware protection.",
+  items:[["OceanStor Dorado","All-flash for databases and core banking; HyperMetro active-active, no data loss if one site fails."],["OceanStor Pacific","Scale-out storage for big data, video and AI."],["OceanProtect","Backup appliance with fast restore and ransomware detection."],["AI storage","OceanStor A series and the M900 announced at HUAWEI CONNECT 2026."]],
+  rivals:"Dell, NetApp, Pure Storage, HPE, IBM, Hitachi Vantara; backup: Veeam, Commvault, Rubrik, Cohesity.",
+  sold:"Project sales to banks, telecom and government with partners; distributors for smaller boxes.",
+  pm:"Data migration plan, rollback, business sign-off, DR drill."},
+ {id:"cmp",name:"Computing",sub:"Kunpeng, Ascend AI",
+  bn:"সার্ভার আর AI-এর জন্য Huawei-এর নিজের চিপ: সাধারণ কাজে Kunpeng, AI-এর কাজে Ascend। বড় AI-এর জন্য হাজার হাজার চিপ জুড়ে 'SuperPoD'।",
+  say:"Huawei computing is built on its own chips: Kunpeng CPUs in TaiShan servers and Ascend AI processors in Atlas systems, up to the SuperPoDs announced at HUAWEI CONNECT 2025.",
+  items:[["TaiShan servers","Kunpeng CPU servers for apps and databases."],["Atlas","Ascend AI servers and cards for training and inference."],["SuperPoD","Atlas 950/960: thousands of AI chips acting as one computer."]],
+  rivals:"NVIDIA, AMD, Dell, HPE, Lenovo, Supermicro, Inspur.",
+  sold:"Selective, project-based. Check what is offered in Bangladesh before promising (export-control limits outside China).",
+  pm:"Power and cooling readiness, software porting, performance test as acceptance."},
+ {id:"cld",name:"Cloud",sub:"Huawei Cloud, Cloud Stack",
+  bn:"নিজে সার্ভার না কিনে ভাড়ায় কম্পিউটিং (Huawei Cloud), অথবা নিজের ডেটা সেন্টারেই Huawei-এর ক্লাউড বসানো (Cloud Stack), যাতে সরকারি বা ব্যাংকের ডেটা দেশের ভেতরেই থাকে।",
+  say:"Huawei Cloud offers public cloud and AI services, and Huawei Cloud Stack brings the same cloud on-premise for government and banks that need data to stay in the country.",
+  items:[["Huawei Cloud","Public cloud, databases (GaussDB), AI services."],["Huawei Cloud Stack","Cloud inside the customer's own data center."],["Pangu models, ModelArts","Industry AI models and the platform to train and run them."]],
+  rivals:"AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Oracle, local data centers.",
+  sold:"Huawei Cloud team plus cloud partners; in Bangladesh Huawei signed an MoU with RedDot Digital (Robi's ICT arm) to grow the local cloud ecosystem.",
+  pm:"Migration waves, data-residency sign-off, training and handover."}]},
+{id:"dt",name:"Digital Transformation",bn:"ডিজিটাল রূপান্তর",pc:"var(--p2)",
+ sum:"অবকাঠামোর উপর কাজকে নিরাপদ আর স্মার্ট করা: সাইবার নিরাপত্তা, মিটিং-যোগাযোগ, আর প্রতিটা খাতের জন্য পুরো সমাধান।",
+ areas:[
+ {id:"sec",name:"Cybersecurity",sub:"Firewalls, threat detection",
+  bn:"হ্যাকার, ভাইরাস আর র‍্যানসমওয়্যার থেকে নেটওয়ার্ক আর ডেটা রক্ষা। Firewall দরজায় পাহারা দেয়, আর বিশ্লেষণ সফটওয়্যার সন্দেহজনক কিছু হলে ধরে ফেলে।",
+  say:"Huawei security combines HiSecEngine firewalls, HiSec Insight threat analytics and AI network security, plus ransomware protection in its storage.",
+  items:[["HiSecEngine firewalls","Next-generation firewalls for head office, branches and data centers."],["HiSec Insight","Finds and responds to threats across the network."],["Xinghe AI network security","Security built into the network."],["Ransomware protection","Detection and secure copies in OceanStor and OceanProtect."]],
+  rivals:"Palo Alto Networks, Fortinet, Check Point, Cisco, Sangfor.",
+  sold:"Mostly through partners; security is often a separate tender where customers have brand preferences.",
+  pm:"Policy migration from the old firewall, cutover in a maintenance window, penetration or compliance test as acceptance."},
+ {id:"col",name:"Collaboration",sub:"IdeaHub, video meetings",
+  bn:"মিটিং রুম আর ক্লাসরুমের স্মার্ট বোর্ড আর ভিডিও কনফারেন্স, যাতে ঢাকা আর অন্য জেলার অফিস একসাথে মিটিং করতে পারে।",
+  say:"For collaboration Huawei offers IdeaHub smart boards and video conferencing for offices, classrooms and government meeting rooms.",
+  items:[["IdeaHub","All-in-one smart board: screen, camera, whiteboard, video calls."],["Video conferencing","Endpoints and platform for many-site meetings."]],
+  rivals:"Microsoft Teams Rooms, Cisco Webex, Zoom, HP Poly, Yealink, MAXHUB.",
+  sold:"Through distributors and partners.",
+  pm:"Many rooms at many sites: standard kit, partner rollout teams, remote acceptance."},
+ {id:"sol",name:"Enterprise Solutions",sub:"By industry",
+  bn:"সব পণ্য মিলিয়ে একটা খাতের পুরো সমস্যার সমাধান: যেমন ব্যাংকের দুর্যোগ-সাইট (DR), বিশ্ববিদ্যালয়ের স্মার্ট ক্যাম্পাস, বিদ্যুৎ বিভাগের স্মার্ট গ্রিড, সরকারের ডেটা সেন্টার।",
+  say:"Huawei sells by scenario: finance, government, electric power, transport, education, healthcare and manufacturing, combining its products with partners' applications.",
+  items:[["Finance","Core banking, DR sites, digital channels."],["Government","E-government cloud, national data centers, safe city."],["Electric power","Smart grid communication, substations."],["Education and healthcare","Smart campus, hospital networks, medical image storage."],["Manufacturing and transport","Factory networks, airports, ports, railways."]],
+  rivals:"Depends on the industry: global vendors (Cisco, Dell, Microsoft) plus local system integrators.",
+  sold:"Huawei solution team with partners and software vendors (ISVs). See the Industries & BD tab.",
+  pm:"Many vendors in one project: integration plan, clear interfaces, one acceptance."}]},
+{id:"pw",name:"Digital Power",bn:"ডিজিটাল পাওয়ার",pc:"var(--p3)",
+ sum:"বিদ্যুৎ: সোলার, ব্যাটারিতে জমা রাখা, আর ডেটা সেন্টার ও অফিসের নিরবচ্ছিন্ন স্মার্ট বিদ্যুৎ।",
+ areas:[
+ {id:"sol2",name:"Solar",sub:"FusionSolar",
+  bn:"কারখানা বা অফিসের ছাদে সোলার থেকে বিদ্যুৎ। Huawei প্যানেল বানায় না; বানায় inverter (প্যানেলের DC বিদ্যুৎকে AC করে) আর মোবাইলে দেখার স্মার্ট নিয়ন্ত্রণ।",
+  say:"FusionSolar provides inverters, optimizers and smart monitoring for rooftop commercial and industrial solar and for utility plants; panels come from other makers.",
+  items:[["Inverters","For homes, factories (C&I) and large plants."],["Optimizers","More power and safety from each panel."],["FusionSolar app","Monitoring and maintenance from a phone."]],
+  rivals:"Sungrow, SMA, SolarEdge, Sineng, GoodWe.",
+  sold:"Mostly through distributors and solar installers (EPC contractors).",
+  pm:"Roof structure check, net-metering or grid approval, safety on the roof, performance test."},
+ {id:"ess",name:"Energy Storage",sub:"Batteries, ESS",
+  bn:"দিনের সোলার বিদ্যুৎ ব্যাটারিতে জমিয়ে রাতে বা লোডশেডিংয়ের সময় ব্যবহার; ডিজেল জেনারেটর কম চালাতে হয়।",
+  say:"Huawei energy storage ranges from LUNA2000 batteries for buildings and factories to grid-forming storage systems for utility-scale plants.",
+  items:[["LUNA2000","Batteries for homes, shops and factories."],["Grid-forming ESS","Large storage that also steadies the grid."]],
+  rivals:"Sungrow, BYD, Tesla, CATL-based integrators.",
+  sold:"Through distributors, solar installers and project partners.",
+  pm:"Fire safety, room and ventilation, commissioning with the solar system."},
+ {id:"sp",name:"Smart Power",sub:"UPS, modular DC, cooling",
+  bn:"ডেটা সেন্টার আর গুরুত্বপূর্ণ অফিসে বিদ্যুৎ যেন এক সেকেন্ডও না যায়: UPS, লিথিয়াম ব্যাটারি, ঠান্ডা রাখার ব্যবস্থা, আর কারখানায় তৈরি করে আনা মডুলার ডেটা সেন্টার।",
+  say:"For data centers Huawei Digital Power supplies UPS, SmartLi lithium batteries, cooling and FusionModule prefabricated data centers; Meghna Bank in Dhaka runs a FusionModule2000 with partner Aamra Networks.",
+  items:[["UPS and SmartLi","Modular UPS with lithium batteries: smaller and longer-lasting."],["FusionModule","Modular data center: racks, power, cooling and monitoring in one."],["Cooling","Precision and liquid cooling for dense AI racks."],["Site power and EV charging","Power for telecom sites; FusionCharge for electric vehicles."]],
+  rivals:"Schneider Electric, Vertiv, Eaton, Delta.",
+  sold:"Partners and distributors; data center projects often bundled with ICT.",
+  pm:"Civil and electrical readiness, generator tie-in, fire suppression, EHS on site."}]}
 ];
+const SELL=[
+["Huawei direct","Huawei নিজে","Big government, large banks, carriers and strategic projects. Huawei leads the deal with its Iron Triangle (account, solution, delivery); partners do part of the work."],
+["Value-added partners","সিস্টেম ইন্টিগ্রেটর","Local integrators design, install and support most enterprise projects. Example: Aamra Networks with Meghna Bank's modular data center."],
+["Distributors & resellers","ডিস্ট্রিবিউটর","Stock standard products and sell to resellers and smaller customers; HUAWEI eKit for SMEs goes this way. Solar goes through installers."],
+["Service partners","সার্ভিস পার্টনার","Installation, maintenance and on-site support under Huawei's quality rules. Huawei had 59,000+ enterprise partners worldwide at the end of 2025."]
+];
+const ONEMIN="Huawei Enterprise in Bangladesh works in three directions. First, ICT infrastructure: networking, data center, storage, computing and cloud. Second, digital transformation: cybersecurity, collaboration and industry solutions for banks, government, power, education and manufacturing. Third, digital power: solar, energy storage and smart power for data centers. Huawei leads strategic projects directly and reaches the wider market through distributors and value-added partners. As a project manager, my job is to bring these pieces and partners together so the customer gets a working solution on time, on budget and accepted.";
 const FACTS=[
 ["CNY 880.9B","2025 revenue, up 2.2%; net profit CNY 68B."],
 ["CNY 375.0B","ICT infrastructure revenue in 2025 (carrier plus enterprise), up 2.6%."],
@@ -262,19 +331,19 @@ const FACTS=[
 ["Since 1998","Huawei in Bangladesh; carriers, government networks, banks, power and data centers."]
 ];
 const RIVALS=[
-["Campus LAN & Wi-Fi","CloudEngine S, AirEngine Wi-Fi 7, iMaster NCE-Campus","Cisco Catalyst 9000 / Meraki; HPE Aruba CX + Central; Juniper Mist (now HPE); Fortinet FortiSwitch/FortiAP; Ruijie; H3C","Wi-Fi 7 performance, price-performance, one vendor for campus plus DC plus storage, Gartner Leader claim","Some multinationals and US-linked firms ban Huawei; answer with references, local support, compliance and open standards"],
-["Data center & AI network","CloudEngine 16800/8800/6800, 128×800GE, AI DCN","Cisco Nexus 9000; Arista 7000 series; NVIDIA Spectrum-X / InfiniBand; HPE Juniper QFX","Lossless Ethernet for AI, load balancing, bundled with storage and compute","Customers on NVIDIA GPUs often want NVIDIA networking"],
-["WAN, SD-WAN & routers","NetEngine 8000, NetEngine AR, SD-WAN","Cisco 8000 / Catalyst SD-WAN; HPE Juniper MX; Nokia 7750 SR; Fortinet Secure SD-WAN; Arista VeloCloud (bought from Broadcom in 2025)","Carrier-grade routing at enterprise prices, IPv6+/SRv6","Security teams may prefer a firewall vendor's SD-WAN (Fortinet)"],
-["Security","HiSecEngine firewalls, HiSec Insight","Palo Alto Networks; Fortinet; Check Point; Cisco Secure Firewall; Sangfor","Integrated with network, price","Security is often a separate tender with brand preference; position as part of the whole solution"],
-["Optical transport","OptiXtrans, FTTO, OptiXsense","Nokia (+Infinera); Ciena; ZTE; Cisco Acacia; FiberHome","Long carrier heritage, capacity, fiber sensing","ZTE competes hard on price in Bangladesh"],
-["Primary storage","OceanStor Dorado, Pacific, A series","Dell PowerStore/PowerMax; NetApp AFF; Pure FlashArray/FlashBlade; HPE Alletra; IBM FlashSystem; Hitachi VSP One","Performance and reliability claims, active-active, TCO, AI storage","Installed base: banks already on Dell or IBM; plan migration risk carefully"],
-["Backup & cyber resilience","OceanProtect","Dell PowerProtect / Data Domain; Veeam; Commvault; Rubrik; Cohesity (merged with Veritas)","Fast restore, built-in ransomware detection","Backup software choice often comes first; Huawei appliances work with major backup software"],
-["Virtualization","DCS (FusionCompute based)","VMware by Broadcom (VCF); Nutanix; Microsoft Hyper-V / Azure Local; Red Hat OpenShift Virtualization; Proxmox","Lower cost after Broadcom's subscription changes; full stack from one vendor","Migration effort and skills; prove with a pilot"],
-["AI compute","Atlas / Ascend, SuperPoD","NVIDIA DGX / HGX; AMD Instinct; Dell, HPE, Lenovo, Supermicro, Inspur servers","Sovereign AI, large-scale clusters, full stack","CUDA ecosystem lock-in; availability and export controls outside China"],
-["Cloud","Huawei Cloud, Cloud Stack","AWS; Azure; Google Cloud; Alibaba Cloud; Oracle; local Bangladesh data center and cloud providers","Hybrid and on-premise for data sovereignty, regional presence","Hyperscaler ecosystem and marketplace breadth"],
-["DC facility power & cooling","FusionModule, UPS, SmartLi, cooling","Schneider Electric; Vertiv; Eaton; Delta","Prefab speed, lithium efficiency, digital monitoring","Facility teams loyal to Schneider or Vertiv service networks"],
-["Solar & storage","FusionSolar","Sungrow; SMA; SolarEdge; Sineng; GoodWe","Market leadership in inverters, grid-forming storage, O&M app","Price war with Chinese peers"],
-["Collaboration","IdeaHub","Microsoft Teams Rooms; Cisco Webex; Zoom; HP Poly; Yealink; MAXHUB","All-in-one board, price","Teams or Zoom certification needed by many customers"]
+["Campus LAN & Wi-Fi","ict","CloudEngine S, AirEngine Wi-Fi 7, iMaster NCE-Campus","Cisco Catalyst 9000 / Meraki; HPE Aruba CX + Central; Juniper Mist (now HPE); Fortinet FortiSwitch/FortiAP; Ruijie; H3C","Wi-Fi 7 performance, price-performance, one vendor for campus plus DC plus storage, Gartner Leader claim","Some multinationals and US-linked firms ban Huawei; answer with references, local support, compliance and open standards"],
+["Data center & AI network","ict","CloudEngine 16800/8800/6800, 128×800GE, AI DCN","Cisco Nexus 9000; Arista 7000 series; NVIDIA Spectrum-X / InfiniBand; HPE Juniper QFX","Lossless Ethernet for AI, load balancing, bundled with storage and compute","Customers on NVIDIA GPUs often want NVIDIA networking"],
+["WAN, SD-WAN & routers","ict","NetEngine 8000, NetEngine AR, SD-WAN","Cisco 8000 / Catalyst SD-WAN; HPE Juniper MX; Nokia 7750 SR; Fortinet Secure SD-WAN; Arista VeloCloud (bought from Broadcom in 2025)","Carrier-grade routing at enterprise prices, IPv6+/SRv6","Security teams may prefer a firewall vendor's SD-WAN (Fortinet)"],
+["Security","dt","HiSecEngine firewalls, HiSec Insight","Palo Alto Networks; Fortinet; Check Point; Cisco Secure Firewall; Sangfor","Integrated with network, price","Security is often a separate tender with brand preference; position as part of the whole solution"],
+["Optical transport","ict","OptiXtrans, FTTO, OptiXsense","Nokia (+Infinera); Ciena; ZTE; Cisco Acacia; FiberHome","Long carrier heritage, capacity, fiber sensing","ZTE competes hard on price in Bangladesh"],
+["Primary storage","ict","OceanStor Dorado, Pacific, A series","Dell PowerStore/PowerMax; NetApp AFF; Pure FlashArray/FlashBlade; HPE Alletra; IBM FlashSystem; Hitachi VSP One","Performance and reliability claims, active-active, TCO, AI storage","Installed base: banks already on Dell or IBM; plan migration risk carefully"],
+["Backup & cyber resilience","dt","OceanProtect","Dell PowerProtect / Data Domain; Veeam; Commvault; Rubrik; Cohesity (merged with Veritas)","Fast restore, built-in ransomware detection","Backup software choice often comes first; Huawei appliances work with major backup software"],
+["Virtualization","ict","DCS (FusionCompute based)","VMware by Broadcom (VCF); Nutanix; Microsoft Hyper-V / Azure Local; Red Hat OpenShift Virtualization; Proxmox","Lower cost after Broadcom's subscription changes; full stack from one vendor","Migration effort and skills; prove with a pilot"],
+["AI compute","ict","Atlas / Ascend, SuperPoD","NVIDIA DGX / HGX; AMD Instinct; Dell, HPE, Lenovo, Supermicro, Inspur servers","Sovereign AI, large-scale clusters, full stack","CUDA ecosystem lock-in; availability and export controls outside China"],
+["Cloud","ict","Huawei Cloud, Cloud Stack","AWS; Azure; Google Cloud; Alibaba Cloud; Oracle; local Bangladesh data center and cloud providers","Hybrid and on-premise for data sovereignty, regional presence","Hyperscaler ecosystem and marketplace breadth"],
+["DC facility power & cooling","pw","FusionModule, UPS, SmartLi, cooling","Schneider Electric; Vertiv; Eaton; Delta","Prefab speed, lithium efficiency, digital monitoring","Facility teams loyal to Schneider or Vertiv service networks"],
+["Solar & energy storage","pw","FusionSolar, LUNA2000, grid-forming ESS","Sungrow; SMA; SolarEdge; Sineng; GoodWe; BYD; Tesla","Market leadership in inverters, grid-forming storage, O&M app","Price war with Chinese peers"],
+["Collaboration","dt","IdeaHub","Microsoft Teams Rooms; Cisco Webex; Zoom; HP Poly; Yealink; MAXHUB","All-in-one board, price","Teams or Zoom certification needed by many customers"]
 ];
 const MOVES=[
 ["Broadcom bought VMware (2023)","Moved to subscription bundles (VCF); many customers faced big renewals. Opening for Huawei DCS, Nutanix and others. PM angle: VM migration projects."],
@@ -327,6 +396,8 @@ const QS=[
 ["Fit","What do you know about Huawei's culture? Can you handle the pressure?","Core values: customer-centric, dedication, rewarding strivers, self-reflection. Give one story where you delivered under a tight deadline and how you kept the team working well, not just longer."],
 ["Fit","Where do you see yourself in five years?","Program or portfolio manager for key accounts; certifications (PMP, Huawei HCIA/HCIP in a product line); mentoring PMs. Show ambition inside Huawei."],
 ["Fit","What is your biggest weakness?","A real but managed one, e.g. 'I used to take too much myself; now I delegate with a RACI and a weekly check'. Show the fix and the result."],
+["Huawei","Tell me about Huawei's enterprise portfolio in one minute.","Use the three directions. ICT infrastructure: networking, data center, storage, computing, cloud. Digital transformation: cybersecurity, collaboration, industry solutions. Digital power: solar, energy storage, smart power for data centers. Add how it is sold (direct for strategic projects, partners and distributors for the wider market) and your role: bringing the pieces and partners together. The full script is on the 3 directions tab."],
+["Huawei","Does Huawei sell everything directly? What does that mean for a PM?","No. Strategic government, banking and carrier projects are led by Huawei; most other business goes through value-added partners and distributors (59,000+ enterprise partners worldwide). For a PM it means partner management: clear SOW and KPIs, shared plans, quality checks, building partner skills, and one face to the customer."],
 ["Huawei","Name Huawei's main enterprise products and solutions.","Data communication (Xinghe: campus, DC network, WAN, security, iMaster NCE), optical (OTN, FTTO, OptiXsense), storage (OceanStor Dorado, Pacific, OceanProtect, DCS), computing (Kunpeng, Ascend, Atlas, SuperPoD), Huawei Cloud and Cloud Stack, Digital Power (FusionSolar, FusionModule, UPS), collaboration (IdeaHub) and eKit for SMEs. Then industry scenarios."],
 ["Huawei","Who are Huawei's competitors and how would you position against them?","By domain: Cisco, HPE-Juniper, Arista, Fortinet in networking; Dell, NetApp, Pure in storage; VMware and Nutanix in virtualization; NVIDIA in AI; Schneider and Vertiv in facilities; ZTE and H3C on price. Position on end-to-end solution, TCO, local delivery and references. Name the objection (sanctions, multinational policy, ecosystem) and how you answer it."],
 ["Huawei","What happened with VMware and why does it matter to us?","Broadcom bought VMware in 2023 and moved to subscription bundles; many customers saw large renewal costs. That opens the door for Huawei DCS plus OceanStor. As a PM you would run the migration: inventory, pilot, waves, rollback, training."],
@@ -358,6 +429,8 @@ const QS=[
 ["Ask them","What would you like to ask us?","Pick two: Which industries or accounts will this PM cover first? How is delivery split between Huawei and partners here? What does success look like in the first six months? Which project is the team most proud of this year?"]
 ];
 const QUIZ=[
+["In the three-direction view, cybersecurity and collaboration belong to…",["ICT Infrastructure","Digital Transformation","Digital Power","Consumer"],1,"Digital Transformation: cybersecurity, collaboration and enterprise (industry) solutions."],
+["For a rooftop solar project, Huawei FusionSolar mainly supplies…",["Solar panels","Inverters, optimizers, batteries and monitoring","Steel structures","Diesel generators"],1,"Huawei does not make the panels; it makes the power electronics, storage and smart management."],
 ["What was Huawei's 2025 revenue?",["CNY 704B","CNY 880.9B","CNY 1.2 trillion","CNY 642B"],1,"CNY 880.9B, up 2.2%, with net profit CNY 68B."],
 ["Roughly what share of revenue did Huawei spend on R&D in 2025?",["8%","12%","21.8%","35%"],2,"CNY 192.3B, 21.8% of revenue."],
 ["In Huawei's Iron Triangle, what does FR stand for?",["Financial Review","Fulfillment Responsible","Field Representative","Final Release"],1,"AR account, SR solution, FR fulfillment. A delivery PM is on the FR side."],
@@ -380,8 +453,8 @@ const QUIZ=[
 ["Bangladesh's electronic public-tender system is…",["e-GP","GeM","SAP Ariba","e-Nothi"],0,"e-GP. (GeM is India's portal; e-Nothi is Bangladesh's e-filing.)"]
 ];
 const PLAN=[
-["Friday evening",["Read the Portfolio stack: one line on each layer","Learn the six key numbers (revenue, R&D, partners)","Open the Competitors table and say each row aloud","Write your 'Tell me about yourself' in the Questions box"]],
-["Saturday",["Industries & BD: pick two stories you can tell (bank DR, campus)","PM playbook: walk the eight stages from memory","Prepare three STAR stories with numbers (delivery, conflict, failure)","Take the quiz until you score 18 or more","Mock interview: ten questions out loud with the timer"]],
+["Friday evening",["3 directions tab: read each box and learn the one-minute answer by heart","Learn the six key numbers (revenue, R&D, partners)","Open the Competitors table and say each row aloud","Write your 'Tell me about yourself' in the Questions box"]],
+["Saturday",["Industries & BD: pick two stories you can tell (bank DR, campus)","PM playbook: walk the eight stages from memory","Prepare three STAR stories with numbers (delivery, conflict, failure)","Take the quiz until you miss two or fewer","Mock interview: ten questions out loud with the timer"]],
 ["Sunday morning",["Re-read your notes, not new material","Two mock questions, then stop","Have two questions ready to ask them","Carry: CV copies, certificates, a notebook, a pen"]]
 ];
 const CATS=["All","Fit","Huawei","Solution","PM","Situational","Bangladesh","Ask them"];
@@ -400,17 +473,24 @@ function stats(){
   $("sKnown").textContent=Object.keys(st.known).filter(k=>st.known[k]).length+"/"+QS.length;
   $("sQuiz").textContent=st.best==null?"–":st.best+"/"+QUIZ.length;
 }
-let cur="network";
+let cur="net";
+const allAreas=PILLARS.flatMap(p=>p.areas.map(a=>Object.assign({pillar:p},a)));
 function drawMap(){
-  $("stack").innerHTML=LAYERS.map(l=>{const hit=has(l.name,l.chips.join(" "),l.what,l.items.flat().join(" "),l.rivals);
-    return `<button class="layer" data-id="${l.id}" aria-pressed="${l.id===cur}" style="${hit?"":"opacity:.35"}"><b>${mark(l.name)}</b><span class="tag">${esc(l.tag)}</span><span class="chips">${l.chips.map(c=>`<span class="chip">${mark(c)}</span>`).join("")}</span></button>`}).join("");
-  const l=LAYERS.find(x=>x.id===cur);
-  $("detail").innerHTML=`<h3>${esc(l.name)}</h3><p class="lede">${mark(l.what)}</p>${l.items.map(i=>`<div class="prod"><b>${mark(i[0])}</b><span>${mark(i[1])}</span></div>`).join("")}<dl class="kv"><dt>Rivals</dt><dd>${mark(l.rivals)}</dd><dt>PM focus</dt><dd>${mark(l.pm)}</dd></dl>`;
+  $("pillars").innerHTML=PILLARS.map(p=>`<div class="pillar" style="--pc:${p.pc}"><header><b>${mark(p.name)}</b><span>${esc(p.bn)}</span></header><p class="sum bn">${mark(p.sum)}</p><div class="areas">${p.areas.map(a=>{const hit=has(a.name,a.sub,a.bn,a.say,a.items.flat().join(" "),a.rivals,a.sold);return `<button class="area" data-id="${a.id}" aria-pressed="${a.id===cur}" style="${hit?"":"opacity:.35"}"><b>${mark(a.name)}</b><small>${mark(a.sub)}</small></button>`}).join("")}</div></div>`).join("");
+  const a=allAreas.find(x=>x.id===cur);
+  const d=$("detail");d.style.setProperty("--pc",a.pillar.pc);
+  d.innerHTML=`<div><p class="note">${esc(a.pillar.name)} · ${esc(a.pillar.bn)}</p><h3 style="font-size:30px">${esc(a.name)}</h3><div class="label">সহজ কথায়</div><p class="bn">${mark(a.bn)}</p><div class="label">Say it in the interview</div><p class="say">${mark(a.say)}</p></div><div>${a.items.map(i=>`<div class="prod"><b>${mark(i[0])}</b><span>${mark(i[1])}</span></div>`).join("")}<dl class="kv"><dt>Rivals</dt><dd>${mark(a.rivals)}</dd><dt>Who sells</dt><dd>${mark(a.sold)}</dd><dt>PM focus</dt><dd>${mark(a.pm)}</dd></dl></div>`;
+  $("sell").innerHTML=SELL.map(x=>`<div class="card"><span class="who">${esc(x[1])}</span><h3>${mark(x[0])}</h3><p>${mark(x[2])}</p></div>`).join("");
+  $("oneminute").innerHTML=`<div class="label">Your one-minute answer: "Tell me about Huawei's enterprise portfolio"</div><p class="say" style="font-size:17px">${mark(ONEMIN)}</p><p class="note">Official reports count Cloud and Digital Power as separate units; this three-direction view is how the Bangladesh enterprise market sees the portfolio.</p>`;
   $("facts").innerHTML=FACTS.map(f=>`<div class="card"><div class="num" style="font-size:34px;color:var(--acc)">${esc(f[0])}</div><p>${esc(f[1])}</p></div>`).join("");
 }
-$("stack").addEventListener("click",e=>{const b=e.target.closest(".layer");if(b){cur=b.dataset.id;drawMap()}});
+$("pillars").addEventListener("click",e=>{const b=e.target.closest(".area");if(b){cur=b.dataset.id;drawMap();if(innerWidth<860)$("detail").scrollIntoView({behavior:"smooth",block:"start"})}});
+let rp="all";
+const PN={all:"All",ict:"ICT Infrastructure",dt:"Digital Transformation",pw:"Digital Power"};
+$("rf").addEventListener("click",e=>{const b=e.target.closest("button");if(b){rp=b.dataset.p;drawRivals()}});
 function drawRivals(){
-  $("rivalTable").querySelector("tbody").innerHTML=RIVALS.filter(r=>has(...r)).map(r=>`<tr><td data-l="Domain"><b>${mark(r[0])}</b></td><td data-l="Huawei">${mark(r[1])}</td><td data-l="Main rivals">${mark(r[2])}</td><td data-l="How Huawei wins">${mark(r[3])}</td><td data-l="Objection">${mark(r[4])}</td></tr>`).join("")||`<tr><td colspan="5">No match for “${esc(term)}”.</td></tr>`;
+  $("rf").innerHTML=Object.keys(PN).map(k=>`<button data-p="${k}" aria-pressed="${k===rp}">${PN[k]}</button>`).join("");
+  $("rivalTable").querySelector("tbody").innerHTML=RIVALS.filter(r=>(rp==="all"||r[1]===rp)&&has(...r)).map(r=>`<tr><td data-l="Domain"><b>${mark(r[0])}</b><span class="note">${PN[r[1]]}</span></td><td data-l="Huawei">${mark(r[2])}</td><td data-l="Main rivals">${mark(r[3])}</td><td data-l="How Huawei wins">${mark(r[4])}</td><td data-l="Objection">${mark(r[5])}</td></tr>`).join("")||`<tr><td colspan="5">No match for “${esc(term)}”.</td></tr>`;
   $("moves").innerHTML=MOVES.filter(m=>has(...m)).map(m=>`<div class="card"><h3>${mark(m[0])}</h3><p>${mark(m[1])}</p></div>`).join("");
 }
 function drawInds(){
@@ -437,7 +517,7 @@ function drawQuiz(){
   $("qbar").style.width=(qi/QUIZ.length*100)+"%";
   if(qi>=QUIZ.length){
     if(st.best==null||score>st.best){st.best=score;save();stats()}
-    $("quiz").innerHTML=`<p class="num" style="font-size:72px;color:var(--acc)">${score}/${QUIZ.length}</p><p>${score>=18?"Ready. Keep it fresh with one more round on Sunday morning.":score>=13?"Good. Re-read the answers you missed in Portfolio and PM playbook.":"Spend an hour on Portfolio and Competitors, then try again."}</p><button class="btn main" id="again">Try again</button>`;return}
+    $("quiz").innerHTML=`<p class="num" style="font-size:72px;color:var(--acc)">${score}/${QUIZ.length}</p><p>${score>=QUIZ.length-2?"Ready. Keep it fresh with one more round on Sunday morning.":score>=QUIZ.length-7?"Good. Re-read the answers you missed in 3 directions and PM playbook.":"Spend an hour on 3 directions and Competitors, then try again."}</p><button class="btn main" id="again">Try again</button>`;return}
   const q=QUIZ[order[qi]];
   $("quiz").innerHTML=`<p class="note">Question ${qi+1} of ${QUIZ.length} · score ${score}</p><h3 style="font-size:26px;margin:6px 0 10px">${esc(q[0])}</h3>${q[1].map((o,i)=>`<button class="opt" data-o="${i}">${esc(o)}</button>`).join("")}<div id="why"></div>`;
   answered=false;

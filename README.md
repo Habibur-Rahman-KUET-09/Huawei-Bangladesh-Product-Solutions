@@ -12,12 +12,12 @@ Your notes, ticks and quiz score stay on that phone.
 
 | Tab | What it has |
 |---|---|
-| Portfolio | Huawei's enterprise portfolio as one stack: AI & cloud, computing, storage, data communication, optical, digital power, collaboration. Each layer lists products, rivals and what a PM watches. |
+| 3 directions | The portfolio in three directions: ICT Infrastructure (networking, data center, storage, computing, cloud), Digital Transformation (cybersecurity, collaboration, enterprise solutions) and Digital Power (solar, energy storage, smart power). Each box has a plain Bangla explanation, an English line for the interview, products, rivals, who sells it and the PM focus; then how Huawei sells through partners and distributors, and a one-minute answer. |
 | Competitors | Domain by domain: Huawei's products, rivals and their flagships, how Huawei wins, the objection to be ready for; recent market moves. |
 | Industries & BD | Industry scenarios with the Bangladesh angle, public Bangladesh reference customers, delivery realities. |
 | PM playbook | Delivery stages from bid to closure, the Iron Triangle, LTC, earned value, compliance, glossary. |
-| Questions | 34 likely questions with answer frames; write your own answer and mark it ready (saved in the browser). |
-| Quiz | 20 multiple-choice questions with explanations; best score kept. |
+| Questions | 36 likely questions with answer frames; write your own answer and mark it ready (saved in the browser). |
+| Quiz | 22 multiple-choice questions with explanations; best score kept. |
 | Mock | Random question with a two-minute timer. |
 | 2-day plan | A checklist for the days before the interview. |
 
