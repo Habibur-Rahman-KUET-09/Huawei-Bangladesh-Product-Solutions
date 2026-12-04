@@ -2,7 +2,13 @@
 
 A one-page study app for an interview for a Project Manager role in Huawei's enterprise team in Bangladesh.
 
-Open `index.html` in any browser (phone or laptop). No install, no server.
+Open `index.html` in any browser, or the GitHub Pages address once Pages is turned on for this repository (Settings → Pages → Deploy from branch `main`, folder `/`): https://habibur-rahman-kuet-09.github.io/Huawei-Bangladesh-Product-Solutions/
+
+On a phone it installs like an app and then works offline:
+- Android (Chrome): open the link, menu ⋮ → **Add to Home screen** / **Install app**.
+- iPhone (Safari): open the link, Share → **Add to Home Screen**.
+
+Your notes, ticks and quiz score stay on that phone.
 
 | Tab | What it has |
 |---|---|

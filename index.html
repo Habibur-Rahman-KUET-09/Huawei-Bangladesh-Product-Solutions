@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-</head>
-<body>
+<meta name="theme-color" content="#e8380f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PM Prep">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>Huawei Enterprise PM Prep</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +109,8 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 @media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.stat .num{font-size:32px}table{font-size:14px}.stack2 thead{display:none}.stack2 tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack2 td{border:0;padding:4px 0}.stack2 td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}.timer{font-size:56px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
 
 <div class="band"><div class="wrap">
   <div class="top">
@@ -462,5 +469,6 @@ all();drawMf();drawPlan();newQuiz();stats();route();
 }
 </script>
 
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
 </body>
 </html>
