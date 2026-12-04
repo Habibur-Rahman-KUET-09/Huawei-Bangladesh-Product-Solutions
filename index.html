@@ -13,7 +13,7 @@
 <title>Huawei Enterprise PM Prep</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool, serious enough for a work interview
    IDEA an annual-report style field guide: the portfolio drawn as one stack, then cards to drill
@@ -25,7 +25,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","Noto Sans Bengali",system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
 :root{--p1:light-dark(#161616,#3d3430);--p2:light-dark(#22694f,#2c7a5d);--p3:light-dark(#e8380f,#d9461f)}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .pillar{border-radius:12px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
@@ -142,11 +142,11 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 
 <section class="view" id="v-map">
   <h2>Huawei Enterprise in three directions</h2>
-  <p class="lede bn">Huawei Bangladesh Enterprise-এর সব পণ্য তিনটা বড় ভাগে বোঝা যায়। যেকোনো বাক্সে চাপুন: সহজ বাংলায় ব্যাখ্যা, ইন্টারভিউয়ে কী বলবেন, পণ্যের নাম, প্রতিদ্বন্দ্বী আর কে বিক্রি করে।</p>
+  <p class="lede">Huawei Bangladesh Enterprise Business is easiest to understand as three directions. Tap any box for a plain-words explanation, a line to say in the interview, the products, the rivals and who sells it.</p>
   <div class="pillars" id="pillars"></div>
   <div class="detail2" id="detail" aria-live="polite"></div>
   <h2 style="margin-top:30px">Who sells it: Huawei, partners, distributors</h2>
-  <p class="lede bn">সব পণ্য Huawei Bangladesh-এর নিজের টিম সরাসরি বিক্রি করে না। বড় প্রজেক্টে Huawei নিজে থাকে, বাকিটা স্থানীয় partner আর distributor-এর মাধ্যমে। PM হিসেবে আপনার কাজের বড় অংশ এই partner-দের সাথে মিলে ডেলিভারি করা।</p>
+  <p class="lede">Huawei Bangladesh's own team does not sell every product directly. Huawei leads the big strategic projects; much of the rest reaches the market through local distributors and business partners. A large part of a PM's job is delivering together with these partners.</p>
   <div class="sell" id="sell"></div>
   <div class="card" style="margin-top:16px" id="oneminute"></div>
   <h2 style="margin-top:30px">Numbers to remember</h2>
@@ -228,87 +228,87 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 <script>
 {
 const PILLARS=[
-{id:"ict",name:"ICT Infrastructure",bn:"আইসিটি অবকাঠামো",pc:"var(--p1)",
- sum:"ডিজিটাল কাজের 'রাস্তা আর গুদাম': নেটওয়ার্ক, ডেটা সেন্টার, স্টোরেজ, কম্পিউটিং আর ক্লাউড।",
+{id:"ict",name:"ICT Infrastructure",bn:"The roads and warehouses of digital work",pc:"var(--p1)",
+ sum:"Networking, data center, storage, computing and cloud: what every digital service runs on.",
  areas:[
  {id:"net",name:"Networking",sub:"Campus, Wi-Fi, WAN, optical",
-  bn:"অফিস বা ক্যাম্পাসের তার আর Wi-Fi, ব্যাংকের শাখাগুলো হেড অফিসের সাথে জোড়া, আর ফাইবার দিয়ে দূরের সাইট যুক্ত করা। সব একটা সফটওয়্যার (iMaster NCE) থেকে চালানো যায়।",
+  bn:"The cables and Wi-Fi in an office or campus, the links that join bank branches to head office, and fiber that connects distant sites. All of it is run from one piece of software, iMaster NCE.",
   say:"Huawei's Xinghe Intelligent Network covers campus switches and Wi-Fi 7, branch and WAN routers with SD-WAN, and optical transport, all managed from iMaster NCE.",
   items:[["CloudEngine S campus switches","Office and campus switching."],["AirEngine Wi-Fi 7","Access points; Huawei says Gartner named it a Leader in wired and wireless LAN in 2025."],["NetEngine routers and SD-WAN","Branch routers (AR) and backbone routers (NetEngine 8000)."],["OptiX optical","OTN transport between sites, FTTO all-fiber campus, OptiXsense fiber sensing."],["iMaster NCE","One controller to design, run and troubleshoot the network with AI."]],
   rivals:"Cisco, HPE (Aruba + Juniper), Fortinet, Arista, Ruijie, H3C; optical: Nokia, ZTE, Ciena.",
   sold:"Big bank, government and carrier projects: Huawei team with an integrator partner. Smaller sites: partners and distributors. Small businesses: HUAWEI eKit through distributors.",
   pm:"Site survey and Wi-Fi heat map, night-time cutover floor by floor, configuration templates, acceptance test cases."},
  {id:"dc",name:"Data Center",sub:"DC network, virtualization",
-  bn:"যে ঘরে সার্ভার থাকে, তার ভেতরের খুব দ্রুত নেটওয়ার্ক, আর সার্ভারগুলো ভাগ করে অনেক 'ভার্চুয়াল' কম্পিউটার বানানোর সফটওয়্যার। AI আসার পর এখানে অনেক বেশি গতি লাগে।",
+  bn:"The very fast network inside the server room, and the software that splits servers into many virtual computers. AI needs far more speed here than before.",
   say:"For data centers Huawei offers CloudEngine switches up to 800GE for AI clusters, and DCS, its virtualization platform that many customers now consider as a VMware alternative.",
   items:[["CloudEngine DC switches","Up to 128×800GE for AI clusters; AI data center network with load balancing."],["DCS virtualization","Datacenter Virtualization Solution: the VMware alternative. Dhaka Stock Exchange uses DCS with OceanStor Dorado 5000 (Huawei case study)."],["Building and power","The room itself (modular data center, UPS, cooling) comes from Digital Power."]],
   rivals:"Cisco Nexus, Arista, NVIDIA networking; virtualization: VMware by Broadcom, Nutanix, Microsoft.",
   sold:"Mostly project sales: Huawei solution team plus a certified partner.",
   pm:"Migration of virtual machines in waves with rollback, downtime windows agreed with the business, DR test as acceptance."},
  {id:"sto",name:"Storage",sub:"OceanStor, backup",
-  bn:"ব্যাংক বা সরকারের সব ডেটা নিরাপদে রাখা, খুব দ্রুত পড়া-লেখা, দুই জায়গায় একসাথে কপি রাখা, আর হ্যাক বা নষ্ট হলে ব্যাকআপ থেকে ফেরত আনা।",
+  bn:"Keeping a bank's or government's data safe, reading and writing it fast, keeping a live copy in two places, and restoring it from backup after a hack or failure.",
   say:"OceanStor Dorado all-flash runs core systems like banking, with active-active across two sites; OceanStor Pacific handles big data and AI, and OceanProtect does backup with ransomware protection.",
   items:[["OceanStor Dorado","All-flash for databases and core banking; HyperMetro active-active, no data loss if one site fails."],["OceanStor Pacific","Scale-out storage for big data, video and AI."],["OceanProtect","Backup appliance with fast restore and ransomware detection."],["AI storage","OceanStor A series and the M900 announced at HUAWEI CONNECT 2026."]],
   rivals:"Dell, NetApp, Pure Storage, HPE, IBM, Hitachi Vantara; backup: Veeam, Commvault, Rubrik, Cohesity.",
   sold:"Project sales to banks, telecom and government with partners; distributors for smaller boxes.",
   pm:"Data migration plan, rollback, business sign-off, DR drill."},
  {id:"cmp",name:"Computing",sub:"Kunpeng, Ascend AI",
-  bn:"সার্ভার আর AI-এর জন্য Huawei-এর নিজের চিপ: সাধারণ কাজে Kunpeng, AI-এর কাজে Ascend। বড় AI-এর জন্য হাজার হাজার চিপ জুড়ে 'SuperPoD'।",
+  bn:"Servers built on Huawei's own chips: Kunpeng for everyday work, Ascend for AI. For very large AI, thousands of chips are joined into a SuperPoD.",
   say:"Huawei computing is built on its own chips: Kunpeng CPUs in TaiShan servers and Ascend AI processors in Atlas systems, up to the SuperPoDs announced at HUAWEI CONNECT 2025.",
   items:[["TaiShan servers","Kunpeng CPU servers for apps and databases."],["Atlas","Ascend AI servers and cards for training and inference."],["SuperPoD","Atlas 950/960: thousands of AI chips acting as one computer."]],
   rivals:"NVIDIA, AMD, Dell, HPE, Lenovo, Supermicro, Inspur.",
   sold:"Selective, project-based. Check what is offered in Bangladesh before promising (export-control limits outside China).",
   pm:"Power and cooling readiness, software porting, performance test as acceptance."},
  {id:"cld",name:"Cloud",sub:"Huawei Cloud, Cloud Stack",
-  bn:"নিজে সার্ভার না কিনে ভাড়ায় কম্পিউটিং (Huawei Cloud), অথবা নিজের ডেটা সেন্টারেই Huawei-এর ক্লাউড বসানো (Cloud Stack), যাতে সরকারি বা ব্যাংকের ডেটা দেশের ভেতরেই থাকে।",
+  bn:"Renting computing instead of buying servers (Huawei Cloud), or installing Huawei's cloud inside the customer's own data center (Cloud Stack) so government or bank data stays in the country.",
   say:"Huawei Cloud offers public cloud and AI services, and Huawei Cloud Stack brings the same cloud on-premise for government and banks that need data to stay in the country.",
   items:[["Huawei Cloud","Public cloud, databases (GaussDB), AI services."],["Huawei Cloud Stack","Cloud inside the customer's own data center."],["Pangu models, ModelArts","Industry AI models and the platform to train and run them."]],
   rivals:"AWS, Microsoft Azure, Google Cloud, Alibaba Cloud, Oracle, local data centers.",
   sold:"Huawei Cloud team plus cloud partners; in Bangladesh Huawei signed an MoU with RedDot Digital (Robi's ICT arm) to grow the local cloud ecosystem.",
   pm:"Migration waves, data-residency sign-off, training and handover."}]},
-{id:"dt",name:"Digital Transformation",bn:"ডিজিটাল রূপান্তর",pc:"var(--p2)",
- sum:"অবকাঠামোর উপর কাজকে নিরাপদ আর স্মার্ট করা: সাইবার নিরাপত্তা, মিটিং-যোগাযোগ, আর প্রতিটা খাতের জন্য পুরো সমাধান।",
+{id:"dt",name:"Digital Transformation",bn:"Making the business safe and smart",pc:"var(--p2)",
+ sum:"Cybersecurity, collaboration and complete solutions for each industry, built on top of the infrastructure.",
  areas:[
  {id:"sec",name:"Cybersecurity",sub:"Firewalls, threat detection",
-  bn:"হ্যাকার, ভাইরাস আর র‍্যানসমওয়্যার থেকে নেটওয়ার্ক আর ডেটা রক্ষা। Firewall দরজায় পাহারা দেয়, আর বিশ্লেষণ সফটওয়্যার সন্দেহজনক কিছু হলে ধরে ফেলে।",
+  bn:"Protecting the network and data from hackers, viruses and ransomware. The firewall guards the door; analytics software spots anything suspicious.",
   say:"Huawei security combines HiSecEngine firewalls, HiSec Insight threat analytics and AI network security, plus ransomware protection in its storage.",
   items:[["HiSecEngine firewalls","Next-generation firewalls for head office, branches and data centers."],["HiSec Insight","Finds and responds to threats across the network."],["Xinghe AI network security","Security built into the network."],["Ransomware protection","Detection and secure copies in OceanStor and OceanProtect."]],
   rivals:"Palo Alto Networks, Fortinet, Check Point, Cisco, Sangfor.",
   sold:"Mostly through partners; security is often a separate tender where customers have brand preferences.",
   pm:"Policy migration from the old firewall, cutover in a maintenance window, penetration or compliance test as acceptance."},
  {id:"col",name:"Collaboration",sub:"IdeaHub, video meetings",
-  bn:"মিটিং রুম আর ক্লাসরুমের স্মার্ট বোর্ড আর ভিডিও কনফারেন্স, যাতে ঢাকা আর অন্য জেলার অফিস একসাথে মিটিং করতে পারে।",
+  bn:"Smart boards and video conferencing for meeting rooms and classrooms, so offices in Dhaka and other districts can meet together.",
   say:"For collaboration Huawei offers IdeaHub smart boards and video conferencing for offices, classrooms and government meeting rooms.",
   items:[["IdeaHub","All-in-one smart board: screen, camera, whiteboard, video calls."],["Video conferencing","Endpoints and platform for many-site meetings."]],
   rivals:"Microsoft Teams Rooms, Cisco Webex, Zoom, HP Poly, Yealink, MAXHUB.",
   sold:"Through distributors and partners.",
   pm:"Many rooms at many sites: standard kit, partner rollout teams, remote acceptance."},
  {id:"sol",name:"Enterprise Solutions",sub:"By industry",
-  bn:"সব পণ্য মিলিয়ে একটা খাতের পুরো সমস্যার সমাধান: যেমন ব্যাংকের দুর্যোগ-সাইট (DR), বিশ্ববিদ্যালয়ের স্মার্ট ক্যাম্পাস, বিদ্যুৎ বিভাগের স্মার্ট গ্রিড, সরকারের ডেটা সেন্টার।",
+  bn:"Combining the products into a complete answer for one industry: a bank's disaster recovery site, a university's smart campus, a utility's smart grid, a government data center.",
   say:"Huawei sells by scenario: finance, government, electric power, transport, education, healthcare and manufacturing, combining its products with partners' applications.",
   items:[["Finance","Core banking, DR sites, digital channels."],["Government","E-government cloud, national data centers, safe city."],["Electric power","Smart grid communication, substations."],["Education and healthcare","Smart campus, hospital networks, medical image storage."],["Manufacturing and transport","Factory networks, airports, ports, railways."]],
   rivals:"Depends on the industry: global vendors (Cisco, Dell, Microsoft) plus local system integrators.",
   sold:"Huawei solution team with partners and software vendors (ISVs). See the Industries & BD tab.",
   pm:"Many vendors in one project: integration plan, clear interfaces, one acceptance."}]},
-{id:"pw",name:"Digital Power",bn:"ডিজিটাল পাওয়ার",pc:"var(--p3)",
- sum:"বিদ্যুৎ: সোলার, ব্যাটারিতে জমা রাখা, আর ডেটা সেন্টার ও অফিসের নিরবচ্ছিন্ন স্মার্ট বিদ্যুৎ।",
+{id:"pw",name:"Digital Power",bn:"Clean and reliable electricity",pc:"var(--p3)",
+ sum:"Solar, energy storage, and smart power that keeps data centers and offices running without a break.",
  areas:[
  {id:"sol2",name:"Solar",sub:"FusionSolar",
-  bn:"কারখানা বা অফিসের ছাদে সোলার থেকে বিদ্যুৎ। Huawei প্যানেল বানায় না; বানায় inverter (প্যানেলের DC বিদ্যুৎকে AC করে) আর মোবাইলে দেখার স্মার্ট নিয়ন্ত্রণ।",
+  bn:"Electricity from solar on factory or office roofs. Huawei does not make the panels; it makes the inverters (which turn the panels' DC into AC) and the smart monitoring you see on a phone.",
   say:"FusionSolar provides inverters, optimizers and smart monitoring for rooftop commercial and industrial solar and for utility plants; panels come from other makers.",
   items:[["Inverters","For homes, factories (C&I) and large plants."],["Optimizers","More power and safety from each panel."],["FusionSolar app","Monitoring and maintenance from a phone."]],
   rivals:"Sungrow, SMA, SolarEdge, Sineng, GoodWe.",
   sold:"Mostly through distributors and solar installers (EPC contractors).",
   pm:"Roof structure check, net-metering or grid approval, safety on the roof, performance test."},
  {id:"ess",name:"Energy Storage",sub:"Batteries, ESS",
-  bn:"দিনের সোলার বিদ্যুৎ ব্যাটারিতে জমিয়ে রাতে বা লোডশেডিংয়ের সময় ব্যবহার; ডিজেল জেনারেটর কম চালাতে হয়।",
+  bn:"Storing daytime solar power in batteries for use at night or during load-shedding, so diesel generators run less.",
   say:"Huawei energy storage ranges from LUNA2000 batteries for buildings and factories to grid-forming storage systems for utility-scale plants.",
   items:[["LUNA2000","Batteries for homes, shops and factories."],["Grid-forming ESS","Large storage that also steadies the grid."]],
   rivals:"Sungrow, BYD, Tesla, CATL-based integrators.",
   sold:"Through distributors, solar installers and project partners.",
   pm:"Fire safety, room and ventilation, commissioning with the solar system."},
  {id:"sp",name:"Smart Power",sub:"UPS, modular DC, cooling",
-  bn:"ডেটা সেন্টার আর গুরুত্বপূর্ণ অফিসে বিদ্যুৎ যেন এক সেকেন্ডও না যায়: UPS, লিথিয়াম ব্যাটারি, ঠান্ডা রাখার ব্যবস্থা, আর কারখানায় তৈরি করে আনা মডুলার ডেটা সেন্টার।",
+  bn:"Making sure data centers and critical offices never lose power, even for a second: UPS, lithium batteries, cooling, and modular data centers built in the factory and shipped ready.",
   say:"For data centers Huawei Digital Power supplies UPS, SmartLi lithium batteries, cooling and FusionModule prefabricated data centers; Meghna Bank in Dhaka runs a FusionModule2000 with partner Aamra Networks.",
   items:[["UPS and SmartLi","Modular UPS with lithium batteries: smaller and longer-lasting."],["FusionModule","Modular data center: racks, power, cooling and monitoring in one."],["Cooling","Precision and liquid cooling for dense AI racks."],["Site power and EV charging","Power for telecom sites; FusionCharge for electric vehicles."]],
   rivals:"Schneider Electric, Vertiv, Eaton, Delta.",
@@ -316,10 +316,10 @@ const PILLARS=[
   pm:"Civil and electrical readiness, generator tie-in, fire suppression, EHS on site."}]}
 ];
 const SELL=[
-["Huawei direct","Huawei নিজে","Big government, large banks, carriers and strategic projects. Huawei leads the deal with its Iron Triangle (account, solution, delivery); partners do part of the work."],
-["Value-added partners","সিস্টেম ইন্টিগ্রেটর","Local integrators design, install and support most enterprise projects. Example: Aamra Networks with Meghna Bank's modular data center."],
-["Distributors & resellers","ডিস্ট্রিবিউটর","Stock standard products and sell to resellers and smaller customers; HUAWEI eKit for SMEs goes this way. Solar goes through installers."],
-["Service partners","সার্ভিস পার্টনার","Installation, maintenance and on-site support under Huawei's quality rules. Huawei had 59,000+ enterprise partners worldwide at the end of 2025."]
+["Huawei direct","Strategic deals","Big government, large banks, carriers and strategic projects. Huawei leads the deal with its Iron Triangle (account, solution, delivery); partners do part of the work."],
+["Value-added partners","Most projects","Local integrators design, install and support most enterprise projects. Example: Aamra Networks with Meghna Bank's modular data center."],
+["Distributors & resellers","Standard products","Stock standard products and sell to resellers and smaller customers; HUAWEI eKit for SMEs goes this way. Solar goes through installers."],
+["Service partners","Install & support","Installation, maintenance and on-site support under Huawei's quality rules. Huawei had 59,000+ enterprise partners worldwide at the end of 2025."]
 ];
 const ONEMIN="Huawei Enterprise in Bangladesh works in three directions. First, ICT infrastructure: networking, data center, storage, computing and cloud. Second, digital transformation: cybersecurity, collaboration and industry solutions for banks, government, power, education and manufacturing. Third, digital power: solar, energy storage and smart power for data centers. Huawei leads strategic projects directly and reaches the wider market through distributors and value-added partners. As a project manager, my job is to bring these pieces and partners together so the customer gets a working solution on time, on budget and accepted.";
 const FACTS=[
@@ -479,7 +479,7 @@ function drawMap(){
   $("pillars").innerHTML=PILLARS.map(p=>`<div class="pillar" style="--pc:${p.pc}"><header><b>${mark(p.name)}</b><span>${esc(p.bn)}</span></header><p class="sum bn">${mark(p.sum)}</p><div class="areas">${p.areas.map(a=>{const hit=has(a.name,a.sub,a.bn,a.say,a.items.flat().join(" "),a.rivals,a.sold);return `<button class="area" data-id="${a.id}" aria-pressed="${a.id===cur}" style="${hit?"":"opacity:.35"}"><b>${mark(a.name)}</b><small>${mark(a.sub)}</small></button>`}).join("")}</div></div>`).join("");
   const a=allAreas.find(x=>x.id===cur);
   const d=$("detail");d.style.setProperty("--pc",a.pillar.pc);
-  d.innerHTML=`<div><p class="note">${esc(a.pillar.name)} · ${esc(a.pillar.bn)}</p><h3 style="font-size:30px">${esc(a.name)}</h3><div class="label">সহজ কথায়</div><p class="bn">${mark(a.bn)}</p><div class="label">Say it in the interview</div><p class="say">${mark(a.say)}</p></div><div>${a.items.map(i=>`<div class="prod"><b>${mark(i[0])}</b><span>${mark(i[1])}</span></div>`).join("")}<dl class="kv"><dt>Rivals</dt><dd>${mark(a.rivals)}</dd><dt>Who sells</dt><dd>${mark(a.sold)}</dd><dt>PM focus</dt><dd>${mark(a.pm)}</dd></dl></div>`;
+  d.innerHTML=`<div><p class="note">${esc(a.pillar.name)}</p><h3 style="font-size:30px">${esc(a.name)}</h3><div class="label">In simple words</div><p class="bn">${mark(a.bn)}</p><div class="label">Say it in the interview</div><p class="say">${mark(a.say)}</p></div><div>${a.items.map(i=>`<div class="prod"><b>${mark(i[0])}</b><span>${mark(i[1])}</span></div>`).join("")}<dl class="kv"><dt>Rivals</dt><dd>${mark(a.rivals)}</dd><dt>Who sells</dt><dd>${mark(a.sold)}</dd><dt>PM focus</dt><dd>${mark(a.pm)}</dd></dl></div>`;
   $("sell").innerHTML=SELL.map(x=>`<div class="card"><span class="who">${esc(x[1])}</span><h3>${mark(x[0])}</h3><p>${mark(x[2])}</p></div>`).join("");
   $("oneminute").innerHTML=`<div class="label">Your one-minute answer: "Tell me about Huawei's enterprise portfolio"</div><p class="say" style="font-size:17px">${mark(ONEMIN)}</p><p class="note">Official reports count Cloud and Digital Power as separate units; this three-direction view is how the Bangladesh enterprise market sees the portfolio.</p>`;
   $("facts").innerHTML=FACTS.map(f=>`<div class="card"><div class="num" style="font-size:34px;color:var(--acc)">${esc(f[0])}</div><p>${esc(f[1])}</p></div>`).join("");

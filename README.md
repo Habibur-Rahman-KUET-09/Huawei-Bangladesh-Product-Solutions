@@ -12,7 +12,7 @@ Your notes, ticks and quiz score stay on that phone.
 
 | Tab | What it has |
 |---|---|
-| 3 directions | The portfolio in three directions: ICT Infrastructure (networking, data center, storage, computing, cloud), Digital Transformation (cybersecurity, collaboration, enterprise solutions) and Digital Power (solar, energy storage, smart power). Each box has a plain Bangla explanation, an English line for the interview, products, rivals, who sells it and the PM focus; then how Huawei sells through partners and distributors, and a one-minute answer. |
+| 3 directions | The portfolio in three directions: ICT Infrastructure (networking, data center, storage, computing, cloud), Digital Transformation (cybersecurity, collaboration, enterprise solutions) and Digital Power (solar, energy storage, smart power). Each box has a plain-words explanation, a line for the interview, products, rivals, who sells it and the PM focus; then how Huawei sells through partners and distributors, and a one-minute answer. |
 | Competitors | Domain by domain: Huawei's products, rivals and their flagships, how Huawei wins, the objection to be ready for; recent market moves. |
 | Industries & BD | Industry scenarios with the Bangladesh angle, public Bangladesh reference customers, delivery realities. |
 | PM playbook | Delivery stages from bid to closure, the Iron Triangle, LTC, earned value, compliance, glossary. |
