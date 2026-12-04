@@ -181,7 +181,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 
 <section class="view" id="v-questions" hidden>
   <h2>Questions you might face</h2>
-  <p class="lede">Open each, read the answer frame, write your own story in the box (it stays in this browser), then mark it ready.</p>
+  <p class="lede" id="qlede">Open each, read the answer frame, write your own story in the box (it stays in this browser), then mark it ready.</p>
   <div class="filters" id="qf"></div>
   <div id="qlist"></div>
 </section>
@@ -202,7 +202,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
     <div>
       <p class="note" id="mCat">&nbsp;</p>
       <p class="bigq" id="mQ">Press Next question to start.</p>
-      <div class="row"><button class="btn main" id="mNext">Next question</button><button class="btn" id="mStart">Start 2:00</button><button class="btn" id="mHint">Show answer frame</button></div>
+      <div class="row"><button class="btn main" id="mNext">Next question</button><button class="btn" id="mStart">Start 2:00</button><button class="btn" id="mHint">Show answer</button></div>
       <div id="mA" class="card" style="margin-top:14px" hidden></div>
     </div>
     <div class="card">
@@ -457,6 +457,7 @@ const PLAN=[
 ["Saturday",["Industries & BD: pick two stories you can tell (bank DR, campus)","PM playbook: walk the eight stages from memory","Prepare three STAR stories with numbers (delivery, conflict, failure)","Take the quiz until you miss two or fewer","Mock interview: ten questions out loud with the timer"]],
 ["Sunday morning",["Re-read your notes, not new material","Two mock questions, then stop","Have two questions ready to ask them","Carry: CV copies, certificates, a notebook, a pen"]]
 ];
+const MINE={},MINE_LEDE="";
 const CATS=["All","Fit","Huawei","Solution","PM","Situational","Bangladesh","Ask them"];
 let st={known:{},notes:{},best:null,plan:{}};
 try{const s=JSON.parse(localStorage.getItem("hwprep")||"null");if(s)st=Object.assign(st,s)}catch(e){}
@@ -504,9 +505,10 @@ function drawPM(){
 }
 let qcat="All";
 function drawQs(){
+  if(MINE_LEDE)$("qlede").textContent=MINE_LEDE;
   $("qf").innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===qcat}">${c}</button>`).join("");
   const open=new Set([...document.querySelectorAll("#qlist details[open]")].map(d=>d.dataset.i));
-  $("qlist").innerHTML=QS.map((q,i)=>[q,i]).filter(([q])=>(qcat==="All"||q[0]===qcat)&&has(...q)).map(([q,i])=>`<details class="q${st.known[i]?" known":""}" data-i="${i}"${open.has(String(i))?" open":""}><summary><span>${mark(q[1])}</span><span class="cat">${q[0]}</span></summary><div class="body"><div class="label">Answer frame</div><p>${mark(q[2])}</p><textarea id="note-${i}" data-i="${i}" placeholder="Your own answer or story (saved in this browser)">${esc(st.notes[i]||"")}</textarea><div class="row"><button class="btn${st.known[i]?"":" main"}" data-k="${i}">${st.known[i]?"Mark as not ready":"Mark as ready"}</button></div></div></details>`).join("")||`<p>No question matches “${esc(term)}”.</p>`;
+  $("qlist").innerHTML=QS.map((q,i)=>[q,i]).filter(([q])=>(qcat==="All"||q[0]===qcat)&&has(...q)).map(([q,i])=>`<details class="q${st.known[i]?" known":""}" data-i="${i}"${open.has(String(i))?" open":""}><summary><span>${mark(q[1])}</span><span class="cat">${q[0]}</span></summary><div class="body">${MINE[q[1]]?`<div class="label">Your answer</div><p class="say">${mark(MINE[q[1]])}</p><div class="label">Why it works</div>`:`<div class="label">Answer frame</div>`}<p>${mark(q[2])}</p><textarea id="note-${i}" data-i="${i}" placeholder="Your edits or extra points (saved in this browser)">${esc(st.notes[i]||"")}</textarea><div class="row"><button class="btn${st.known[i]?"":" main"}" data-k="${i}">${st.known[i]?"Mark as not ready":"Mark as ready"}</button></div></div></details>`).join("")||`<p>No question matches “${esc(term)}”.</p>`;
 }
 $("qf").addEventListener("click",e=>{const b=e.target.closest("button");if(b){qcat=b.dataset.c;drawQs()}});
 $("qlist").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){const i=b.dataset.k;st.known[i]=!st.known[i];save();drawQs();stats()}});
@@ -537,7 +539,7 @@ const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 function stopT(){clearInterval(mt);mt=null;$("mStart").textContent="Start 2:00"}
 $("mNext").onclick=()=>{const pool=QS.filter(q=>mcat==="All"||q[0]===mcat);let n=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1)while(n===mq)n=pool[Math.floor(Math.random()*pool.length)];if(mq)mcount++;mq=n;$("mCount").textContent=mcount;$("mCat").textContent=n[0];$("mQ").textContent=n[1];$("mA").hidden=true;stopT();left=120;$("mT").textContent=fmt(left);$("mT").classList.remove("late")};
 $("mStart").onclick=()=>{if(mt){stopT();return}if(!mq)$("mNext").onclick();left=120;$("mStart").textContent="Stop";mt=setInterval(()=>{left--;$("mT").textContent=fmt(Math.max(left,0));$("mT").classList.toggle("late",left<=20);if(left<=0)stopT()},1000)};
-$("mHint").onclick=()=>{if(!mq)return;$("mA").innerHTML=`<div class="label">Answer frame</div><p>${esc(mq[2])}</p>`;$("mA").hidden=false};
+$("mHint").onclick=()=>{if(!mq)return;$("mA").innerHTML=(MINE[mq[1]]?`<div class="label">Your answer</div><p class="say">${esc(MINE[mq[1]])}</p>`:"")+`<div class="label">Answer frame</div><p>${esc(mq[2])}</p>`;$("mA").hidden=false};
 function drawPlan(){$("planList").innerHTML=PLAN.map((p,a)=>`<div class="card"><h3>${p[0]}</h3>${p[1].map((t,b)=>{const k=a+"-"+b;return `<label class="check"><input type="checkbox" id="pl-${k}" data-k="${k}"${st.plan[k]?" checked":""}><span>${esc(t)}</span></label>`}).join("")}</div>`).join("")}
 $("planList").addEventListener("change",e=>{const k=e.target.dataset.k;if(k){st.plan[k]=e.target.checked;save()}});
 const VIEWS=["map","rivals","industries","pm","questions","quiz","mock","plan"];
